@@ -1,0 +1,11 @@
+bin/
+obj/
+feed/
+*.nupkg
+*.snupkg
+TestResults/
+.vs/
+*.user
+artifacts/packages/
+artifacts/*.mp4
+artifacts/*.webm

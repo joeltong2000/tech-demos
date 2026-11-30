@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TechDemos.JdeHelpers</RootNamespace>
+    <AssemblyName>TechDemos.JdeHelpers</AssemblyName>
+    <PackageId>TechDemos.JdeHelpers</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Tech Demos</Authors>
+    <Description>Tiny JD Edwards helper utilities shipped with a co-located agent skill.</Description>
+    <PackageTags>jde;julian;skills;agent-skills</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Blog convention: skills live at package-root skills/&lt;name&gt;/SKILL.md -->
+    <None Include="skills/**/SKILL.md"
+          Pack="true"
+          PackagePath="skills/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
