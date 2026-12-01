@@ -1,0 +1,18 @@
+{
+  "name": "jde-batch-dashboards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline recreation of Lucart INFOCUS 2026: AI-designed dashboards from JDE batch-job history via a mock Orchestrator.",
+  "scripts": {
+    "generate": "bun run src/cli.ts generate",
+    "orch": "bun run src/orchestrator/server.ts",
+    "design": "bun run src/cli.ts design",
+    "render": "bun run src/cli.ts render",
+    "demo": "bun run src/cli.ts demo",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

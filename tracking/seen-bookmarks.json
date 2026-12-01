@@ -15,6 +15,14 @@
       "app": "apps/oracle-mcp-jde-orchestrator",
       "date": "2026-09-30",
       "notes": "MCP stdio server (Bun + official SDK) that discovers JDE orchestrations from an AIS layer and exposes them 1:1 as MCP tools; offline mock AIS with in-memory E1 tables, web inspector UI showing raw JSON-RPC traffic."
+    },
+    {
+      "id": "lucart-infocus-2026-batch-dashboards",
+      "title": "Turn batch-job data into actionable dashboards (Lucart INFOCUS 2026)",
+      "url": "https://questoraclecommunity.org/learn/blogs/if26-turn-batch-job-data-into-actionable-dashboards/",
+      "app": "apps/jde-batch-dashboards",
+      "date": "2026-12-01",
+      "notes": "Offline recreation: deterministic UBE history, mock AIS Orchestrator, scripted AI dashboard planner, E1 Classic Page–friendly HTML renderer."
     }
   ]
 }
