@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DotNet11Skills.Demo/DotNet11Skills.Demo.csproj" />
+    <Project Path="src/DotNet11Skills/DotNet11Skills.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DotNet11Skills.Tests/DotNet11Skills.Tests.csproj" />
+  </Folder>
+</Solution>

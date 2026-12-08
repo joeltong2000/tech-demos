@@ -1,0 +1,77 @@
+╔══════════════════════════════════════════════════════════════════╗
+║     .NET 11 agent skills — with vs without comparison            ║
+╚══════════════════════════════════════════════════════════════════╝
+
+PROMPT
+Write an EF Core LINQ query that returns every Customer and every
+Order in a full outer join on Customer.Id = Order.CustomerId,
+including unmatched rows on both sides. Target EF Core 11 / .NET 11.
+Return C# only.
+
+────────────────────────────────────────────────────────────────────
+
+WITHOUT SKILLS
+  mode          : scripted
+  skills loaded : (none)
+  modern APIs   : GroupJoin, DefaultIfEmpty, Concat
+  generated code:
+
+    // Model without efcore-11 skill: assumes no first-class full-outer-join operator.
+    // Workaround: left join + union unmatched right-side rows.
+    var left = await context.Customers
+        .GroupJoin(
+            context.Orders,
+            c => c.Id,
+            o => o.CustomerId,
+            (c, orders) => new { c, orders })
+        .SelectMany(
+            x => x.orders.DefaultIfEmpty(),
+            (x, o) => new { Customer = (Customer?)x.c, Order = o });
+    
+    var rightOnly = await context.Orders
+        .GroupJoin(
+            context.Customers,
+            o => o.CustomerId,
+            c => c.Id,
+            (o, customers) => new { o, customers })
+        .SelectMany(
+            x => x.customers.DefaultIfEmpty(),
+            (x, c) => new { Customer = c, Order = (Order?)x.o })
+        .Where(x => x.Customer == null);
+    
+    var results = await left.Concat(rightOnly).ToListAsync();
+
+────────────────────────────────────────────────────────────────────
+
+WITH SKILLS
+  mode          : scripted
+  skills loaded : efcore-11
+  modern APIs   : Queryable.FullJoin, ToListAsync
+  generated code:
+
+    // Model with efcore-11 skill: uses .NET 11 / EF Core 11 FullJoin.
+    var results = await context.Customers
+        .FullJoin(
+            context.Orders,
+            c => c.Id,
+            o => o.CustomerId,
+            (c, o) => new { Customer = c, Order = o })
+        .ToListAsync();
+
+────────────────────────────────────────────────────────────────────
+
+DIFF CHECKLIST
+  [ ] without   [x] with   Uses Queryable.FullJoin
+  [ ] without   [x] with   Avoids LeftJoin/GroupJoin+Concat workaround
+  [ ] without   [x] with   Loads efcore-11 skill for the join prompt
+
+EF CORE 11 COMPILE-CHECK
+  status : PASS
+  detail : FullJoin compile-check passed (3 rows materialised; SQL contains FULL JOIN).
+  SQL    :
+    SELECT "c"."Id", "c"."Name", "o"."Id", "o"."CustomerId"
+    FROM "Customers" AS "c"
+    FULL JOIN "Orders" AS "o" ON "c"."Id" = "o"."CustomerId"
+
+model mode: scripted (set DOTNET11_SKILLS_REAL_MODEL=1 for optional real model)
+
