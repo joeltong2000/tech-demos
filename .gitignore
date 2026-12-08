@@ -1,6 +1,10 @@
-.env
-.venv/
-node_modules/
-__pycache__/
-*.pyc
+artifacts/frames/
+bin/
 .DS_Store
+.env
+node_modules/
+obj/
+*.pyc
+__pycache__/
+*.user
+.venv/
