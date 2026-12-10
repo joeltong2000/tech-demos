@@ -1,0 +1,4 @@
+{"role": "user", "content": "PowerShell 7 fixed the remoting issues on the JDE wrappers. Actually, let's use PowerShell 7 for the overnight JDE job wrappers from now on.", "timestamp": "2026-03-10T12:00:00Z"}
+{"role": "assistant", "content": "Sounds good, switching the overnight JDE job wrappers to PowerShell 7.", "timestamp": "2026-03-10T12:00:10Z"}
+{"role": "user", "content": "Don't use Start-Transcript for the batch wrappers, it locks the log files.", "timestamp": "2026-03-10T12:01:00Z"}
+{"role": "assistant", "content": "Noted — avoiding Start-Transcript in the batch wrappers.", "timestamp": "2026-03-10T12:01:10Z"}

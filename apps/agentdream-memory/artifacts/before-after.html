@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>agentdream memory — before / after</title>
+<style>
+  :root {
+    --ink: #1a2421;
+    --paper: #f3efe6;
+    --panel: #fffdf8;
+    --accent: #0f6a5a;
+    --muted: #5a675f;
+    --line: #c9c2b4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Source Sans 3", "Trebuchet MS", "Gill Sans", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 12% 0%, #d7e8e2 0%, transparent 45%),
+      radial-gradient(ellipse at 90% 10%, #efe3c8 0%, transparent 40%),
+      linear-gradient(180deg, #ebe4d6 0%, var(--paper) 40%, #e7ece8 100%);
+    min-height: 100vh;
+  }
+  header {
+    padding: 2.25rem 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .brand {
+    font-family: "Cascadia Mono", "Consolas", "Lucida Console", monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.5rem;
+  }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 550;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    color: var(--muted);
+    max-width: 48rem;
+    margin: 0;
+    line-height: 1.45;
+  }
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  section {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  h2 {
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem;
+    color: var(--accent);
+  }
+  h3 {
+    font-family: "Cascadia Mono", "Consolas", "Lucida Console", monospace;
+    font-size: 0.78rem;
+    margin: 0.9rem 0 0.35rem;
+    color: var(--muted);
+  }
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: "Cascadia Mono", "Consolas", "Lucida Console", monospace;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    background: #f7f3ea;
+    border-left: 3px solid var(--accent);
+    padding: 0.65rem 0.75rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    padding: 0.55rem 0.4rem;
+    text-align: left;
+  }
+  th { color: var(--muted); font-weight: 600; }
+  ul { margin: 0; padding-left: 1.1rem; }
+  code { font-family: "Cascadia Mono", "Consolas", "Lucida Console", monospace; font-size: 0.78rem; }
+  footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <p class="brand">agentdream · deterministic · offline</p>
+    <h1>Sleep-time memory for an ops assistant</h1>
+    <p class="lede">Messy notes about JDE batch hosts, PowerShell wrappers, and the AIS orchestrator —
+    consolidated without a model. Input store stays read-only until you accept.</p>
+  </header>
+  <main>
+    <div class="grid">
+      <section><h2>BEFORE (live store)</h2><h3>MEMORY.md</h3><pre># Ops assistant memory
+
+## Servers
+
+- The JDE batch server hostname is jde-batch-01. (2025-11-01)
+- Production SQL Server lives on sql-prod-01.corp.
+
+## Tooling
+
+- Don&#x27;t use PowerShell 7 for the overnight JDE job wrappers — Windows PowerShell 5.1 is what ops standardized on. (2026-01-12)
+- Run `Get-JdeJobStatus -Job R00PURGE` after every batch window.
+- Run Get-JdeJobStatus -Job R00PURGE after each overnight batch.
+
+## Network
+
+- The AIS orchestrator lives north of the DMZ jump host. (2026-01-03)
+- Staging JDE UBE logs land in \\files\jde\ube\staging.
+</pre><h3>notes/infra.md</h3><pre># Infra notes
+
+- The JDE batch server hostname is jde-batch-03. (2026-02-18)
+- Jump host for prod is jump-prod-01.corp.
+</pre></section>
+      <section><h2>AFTER (staged store)</h2><h3>MEMORY.md</h3><pre># Ops assistant memory
+
+## Servers
+
+- Production SQL Server lives on sql-prod-01.corp.
+
+## Tooling
+
+- Use PowerShell 7 for the overnight JDE job wrappers. (History: earlier said &quot;Don&#x27;t use PowerShell 7 for the overnight JDE job wrappers — Windows PowerShell 5.1 is what ops standardized on&quot; (2026-01-12); reversed later (sessions/session-04.jsonl:1).)
+- Run Get-JdeJobStatus -Job R00PURGE after each overnight batch.
+
+## Network
+
+- The AIS orchestrator lives south of the DMZ jump host. (2026-03-03)
+- Staging JDE UBE logs land in \\files\jde\ube\staging.
+</pre><h3>dream-insights.md</h3><pre># Dream insights
+
+&lt;!-- Added by agentdream. Review before relying on these notes. --&gt;
+
+## Preferences
+
+- Preference (stated in 2 sessions): Always pin JDE UBE job names in Get-JdeJobStatus calls.
+- Use Start-Transcript for the batch wrappers. (History: earlier said &quot;Don&#x27;t use Start-Transcript for the batch wrappers, it locks the log files&quot; (2026-03-10); reversed later (sessions/session-05.jsonl:1).)
+
+## Recurring mistakes
+
+- Recurring mistake (2 occurrences across 2 sessions): &quot;Connection timed out&quot; — check before repeating.
+</pre><h3>notes/infra.md</h3><pre># Infra notes
+
+- The JDE batch server hostname is jde-batch-03. (2026-02-18)
+- Jump host for prod is jump-prod-01.corp.
+</pre></section>
+    </div>
+    <section>
+      <h2>Operations</h2>
+      <table>
+        <thead>
+          <tr><th>id</th><th>type</th><th>before</th><th>after</th><th>citations</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>merge-dba58e47</code></td><td>merge</td><td>Run `Get-JdeJobStatus -Job R00PURGE` after every batch window.<br>Run Get-JdeJobStatus -Job R00PURGE after each overnight batch.</td><td>Run Get-JdeJobStatus -Job R00PURGE after each overnight batch.</td><td><ul><li>—</li></ul></td></tr><tr><td><code>replace-e5434e98</code></td><td>replace</td><td>The JDE batch server hostname is jde-batch-01. (2025-11-01)</td><td>The JDE batch server hostname is jde-batch-03. (2026-02-18)</td><td><ul><li>—</li></ul></td></tr><tr><td><code>contradiction-b593f845</code></td><td>contradiction</td><td>Don&#x27;t use PowerShell 7 for the overnight JDE job wrappers — Windows PowerShell 5.1 is what ops standardized on. (2026-01-12)</td><td>Use PowerShell 7 for the overnight JDE job wrappers. (History: earlier said &quot;Don&#x27;t use PowerShell 7 for the overnight JDE job wrappers — Windows PowerShell 5.1 is what ops standardized on&quot; (2026-01-12); reversed later (sessions/session-04.jsonl:1).)</td><td><ul><li><code>sessions/session-04.jsonl:1</code> <em>supports</em> — Actually, let&#x27;s use PowerShell 7 for the overnight JDE job wrappers from now on.</li></ul></td></tr><tr><td><code>correct-2154b8b9</code></td><td>correct</td><td>The AIS orchestrator lives north of the DMZ jump host. (2026-01-03)</td><td>The AIS orchestrator lives south of the DMZ jump host. (2026-03-03)</td><td><ul><li><code>sessions/session-01.jsonl:4</code> <em>refutes</em> — Still can&#x27;t find the AIS orchestrator north of the DMZ jump host.</li><li><code>sessions/session-02.jsonl:3</code> <em>refutes</em> — Still can&#x27;t find the AIS orchestrator north of the DMZ jump host.</li><li><code>sessions/session-03.jsonl:2</code> <em>supports</em> — It is just south of the DMZ jump host, behind the reverse proxy.</li><li><code>sessions/session-03.jsonl:3</code> <em>supports</em> — Submitted R00PURGE through the AIS orchestrator south of the DMZ jump host.</li></ul></td></tr><tr><td><code>insight-f8001e63</code></td><td>insight</td><td></td><td>Preference (stated in 2 sessions): Always pin JDE UBE job names in Get-JdeJobStatus calls.</td><td><ul><li><code>sessions/session-01.jsonl:5</code> <em>supports</em> — Always pin JDE UBE job names in Get-JdeJobStatus calls.</li><li><code>sessions/session-02.jsonl:4</code> <em>supports</em> — Always pin JDE UBE job names in Get-JdeJobStatus calls.</li></ul></td></tr><tr><td><code>contradiction-79be037f</code></td><td>contradiction</td><td></td><td>Use Start-Transcript for the batch wrappers. (History: earlier said &quot;Don&#x27;t use Start-Transcript for the batch wrappers, it locks the log files&quot; (2026-03-10); reversed later (sessions/session-05.jsonl:1).)</td><td><ul><li><code>sessions/session-04.jsonl:3</code> <em>mentions</em> — Don&#x27;t use Start-Transcript for the batch wrappers, it locks the log files.</li><li><code>sessions/session-05.jsonl:1</code> <em>supports</em> — Let&#x27;s use Start-Transcript for the batch wrappers.</li></ul></td></tr><tr><td><code>insight-de3a179d</code></td><td>insight</td><td></td><td>Recurring mistake (2 occurrences across 2 sessions): &quot;Connection timed out&quot; — check before repeating.</td><td><ul><li><code>sessions/session-01.jsonl:3</code> <em>supports</em> — Connection timed out.</li><li><code>sessions/session-02.jsonl:2</code> <em>supports</em> — Connection timed out.</li></ul></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>agentdream 0.1.3 · demo uses the real PyPI package, deterministic backend only</footer>
+</body>
+</html>

@@ -15,6 +15,14 @@
       "app": "apps/oracle-mcp-jde-orchestrator",
       "date": "2026-09-30",
       "notes": "MCP stdio server (Bun + official SDK) that discovers JDE orchestrations from an AIS layer and exposes them 1:1 as MCP tools; offline mock AIS with in-memory E1 tables, web inspector UI showing raw JSON-RPC traffic."
+    },
+    {
+      "id": "agentdream-memory",
+      "title": "agentdream sleep-time memory",
+      "url": "https://github.com/mvplab-ai/agentdream",
+      "app": "apps/agentdream-memory",
+      "date": "2026-12-10",
+      "notes": "Offline demo of PyPI agentdream (deterministic backend): ops/admin assistant memory before/after dream with merge, stale replace, citation-backed correct, selective accept + restore."
     }
   ]
 }

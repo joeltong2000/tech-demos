@@ -1,0 +1,4 @@
+{"role": "user", "content": "Maybe Start-Transcript is fine after all for the batch wrappers — the lock was a one-off. Let's use Start-Transcript for the batch wrappers.", "timestamp": "2026-03-11T09:00:00Z"}
+{"role": "assistant", "content": "Understood, enabling Start-Transcript for the batch wrappers.", "timestamp": "2026-03-11T09:00:10Z"}
+{"role": "user", "content": "Also confirm jde-batch-03 is the live batch host.", "timestamp": "2026-03-11T09:01:00Z"}
+{"role": "assistant", "content": "Confirmed — the JDE batch server hostname is jde-batch-03.", "timestamp": "2026-03-11T09:01:10Z"}
