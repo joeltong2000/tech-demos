@@ -1,0 +1,8 @@
+22018/1802 MAIN_THREAD Thu Dec 24 10:19:44.102118 Jdekinit.c110 Starting UBE kernel PID 22018 for R42565_DEMO0001 user AKHAN env PD920_DEMO
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:00.441002 R42565.c220 Print Invoices job R42565_DEMO0001 started
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:12.118440 Jdbodbc.c1842 SELECT from F4211 for invoice selection company 00200
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:45.552901 Odbcjdbc.c441 Database request timed out after 30000ms on F4211 invoice fetch
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:45.553220 Jdbodbc.c1901 JDB9900401 - Failed to execute db request
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:45.553880 Jdbodbc.c1910 JDB3400004 - Failed to perform Select for F4211
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:46.102118 R42565.c880 UBE R42565_DEMO0001 ended in error; job status E
+22018/1802 MAIN_THREAD Thu Dec 24 10:20:46.188440 Jdekinit.c440 UBE kernel 22018 exiting after database timeout
