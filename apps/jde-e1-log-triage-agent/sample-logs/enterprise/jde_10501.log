@@ -1,0 +1,9 @@
+10501/1208 MAIN_THREAD Thu Dec 24 08:58:02.110220 Jdenet.c441 Starting CallObject kernel PID 10501 on E1ENT01.demo.local port 6015
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:11.441002 Jdekinit.c902 User MJONES signed on environment PD920_DEMO role *ALL
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:14.118440 B4302180.c880 Calling BSFN F4311FSBeginDoc for purchase order 7700441 OP 00200
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:14.902118 B4302180.c1410 Calling BSFN F4311EditLine
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:15.441002 Jdeblc.c612 COB0000001 - CallObject kernel process 10501 terminated unexpectedly while executing B4302180 / F4311EditLine
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:15.441880 Jdekrnl.c882 INFO: Entering kernel signal handler, process exiting soon: iParam: 1373423092
+10501/2204 WRK:MJONES_C1D2E3F4_P4310 Thu Dec 24 09:02:15.442110 Jdekrnl.c890 INFO: Entering kernel signal handler, with signal: iParam: 0000000011
+10501/1208 MAIN_THREAD Thu Dec 24 09:02:16.102441 Jdenet.c441 Zombie process detected for CallObject kernel PID 10501; IPC handle abandoned
+10501/1208 MAIN_THREAD Thu Dec 24 09:02:16.188220 Jdeipc.c440 Kernel 10501 left zombie state in Server Manager process list

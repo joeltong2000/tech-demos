@@ -1,0 +1,16 @@
+####<Dec 24, 2026, 8:12:02,010 AM EST> <Notice> <WebLogicServer> <E1JAS01.demo.local> <JAS_MS1> <weblogic.kernel.Default> <<WLS Kernel>> <> <BEA-000360> <The server started in RUNNING mode.>
+####<Dec 24, 2026, 8:14:18,200 AM EST> <Info> <HTTP> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '8' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-101000> <[ServletContext@e1menu] GET /jde/owhtml for user JSMITH>
+####<Dec 24, 2026, 8:16:02,118 AM EST> <Error> <WebLogicServer> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '12' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-000337> <[STUCK] ExecuteThread: '12' for queue: 'weblogic.kernel.Default (self-tuning)' has been busy for "101" seconds working on the request "GET /jde/owhtml?user=JSMITH&app=P42101", which is more than the configured time (StuckThreadMaxTime) of "90" seconds. Stack trace:
+java.net.SocketInputStream.socketRead0(Native Method)
+java.net.SocketInputStream.read(SocketInputStream.java:129)
+com.jdedwards.system.connector.dynamic.CallObject.executeRequest(CallObject.java:441)
+com.jdedwards.runtime.jas.JASService.invoke(JASService.java:88)
+>
+####<Dec 24, 2026, 8:16:12,440 AM EST> <Warning> <WebLogicServer> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '12' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-000337> <ExecuteThread '12' remains STUCK after CallObject RPC wait for user JSMITH BSFN F4211FSEndDoc>
+####<Dec 24, 2026, 9:02:18,220 AM EST> <Warning> <HTTP> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '4' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-101000> <POST /jde/owhtml user MJONES returned CallObject COSE#1017>
+####<Dec 24, 2026, 10:21:40,118 AM EST> <Error> <WebLogicServer> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '19' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-000337> <[STUCK] ExecuteThread: '19' for queue: 'weblogic.kernel.Default (self-tuning)' has been busy for "102" seconds working on the request "GET /jde/owhtml?user=AKHAN&ube=R42565", which is more than the configured time (StuckThreadMaxTime) of "90" seconds. Stack trace:
+sun.misc.Unsafe.park(Native Method)
+java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+com.jdedwards.database.impl.physical.PhysicalConnectionPool.getConnection(PhysicalConnectionPool.java:188)
+>
+####<Dec 24, 2026, 10:21:41,002 AM EST> <Warning> <JDBC> <E1JAS01.demo.local> <JAS_MS1> <[ACTIVE] ExecuteThread: '19' for queue: 'weblogic.kernel.Default (self-tuning)'> <<WLS Kernel>> <> <BEA-001153> <Forcibly releasing inactive connection from JDBj pool Business Data - PD920_DEMO>

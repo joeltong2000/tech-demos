@@ -1,0 +1,27 @@
+24 Dec 2026 08:12:04,220 [Line 12] [INFO ]  - [RUNTIME]  HTML Server JAS_MS1 started on E1JAS01.demo.local Tools 9.2.9 environment PD920_DEMO
+24 Dec 2026 08:14:18,102 [Line 44] [INFO ]  - [JAS]  User JSMITH signed on session 884421 environment PD920_DEMO application P42101
+24 Dec 2026 08:14:21,880 [Line 51] [INFO ]  - [RUNTIME]  CallObject request F4211FSBeginDoc user:JSMITH Env:PD920_DEMO host E1ENT01.demo.local:6015 PID:10482
+24 Dec 2026 08:14:21,910 [Line 52] [INFO ]  - [RUNTIME]  CallObject request F4211FSEditLine user:JSMITH Env:PD920_DEMO host E1ENT01.demo.local:6015 PID:10482
+24 Dec 2026 08:14:28,560 [Line 58] [WARN ]  - [RUNTIME]  CallObject F4211FSEditLine returned error for user:JSMITH Env:PD920_DEMO PID:10482
+24 Dec 2026 08:14:28,572 [Line 59] [INFO ]  - [RUNTIME]  CallObject request F4211FSEndDoc user:JSMITH Env:PD920_DEMO host E1ENT01.demo.local:6015 PID:10482
+24 Dec 2026 08:15:52,441 [Line 184] [SEVERE]  - [RUNTIME]  *ERROR* CallObject@7f3a91c2: COSE#1000 Request timeout: timeout after 90000ms host E1ENT01.demo.local:6015(52647) SocID:49322 PID:10482 BSFN:F4211FSEndDoc user:JSMITH Env:PD920_DEMO
+24 Dec 2026 08:15:52,448 [Line 185] [SEVERE]  - [RUNTIME]  *ERROR* CallObject@7f3a91c2: Server problem. The server may still be available, but because of state information, the entire unit-of-work must be resubmitted user:JSMITH Env:PD920_DEMO
+24 Dec 2026 08:16:10,118 [Line 190] [SEVERE]  - [INTEROP]  E1UserSession timeout for session 884421 user JSMITH after CallObject RPC timeout
+com.jdedwards.runtime.session.UserSessionTimeoutException: E1UserSession 884421 expired for user JSMITH
+	at com.jdedwards.runtime.session.UserSessionManager.validate(UserSessionManager.java:214)
+	at com.jdedwards.runtime.jas.JASService.invoke(JASService.java:88)
+24 Dec 2026 08:16:10,220 [Line 191] [SEVERE]  - [INTEROP]  Cannot find the user session with session ID 884421 either because the user never login or because the user session has been expired, please (re)login
+24 Dec 2026 09:02:11,220 [Line 240] [INFO ]  - [JAS]  User MJONES signed on session 884502 environment PD920_DEMO application P4310
+24 Dec 2026 09:02:14,118 [Line 244] [INFO ]  - [RUNTIME]  CallObject request F4311EditLine user:MJONES Env:PD920_DEMO host E1ENT01.demo.local:6015 PID:10501
+24 Dec 2026 09:02:16,440 [Line 248] [SEVERE]  - [RUNTIME]  *ERROR* CallObject@91bb20aa: COSE#1017 Associated kernel not found host E1ENT01.demo.local:6015 PID:10501 BSFN:F4311EditLine user:MJONES Env:PD920_DEMO
+24 Dec 2026 09:02:16,448 [Line 249] [SEVERE]  - [RUNTIME]  *ERROR* CallObject@91bb20aa: Server problem. The server may still be available, but because of state information, the entire unit-of-work must be resubmitted user:MJONES Env:PD920_DEMO
+24 Dec 2026 09:03:40,020 [Line 255] [SEVERE]  - [INTEROP]  Cannot find the user session with session ID 884502 either because the user never login or because the user session has been expired, please (re)login
+com.jdedwards.system.connector.dynamic.InvalidSessionException: Cannot find the user session with session ID 884502
+	at com.jdedwards.system.connector.dynamic.Connector.getUserSession(Connector.java:402)
+24 Dec 2026 10:19:50,118 [Line 300] [INFO ]  - [JAS]  User AKHAN submitted UBE R42565_DEMO0001 session 884610 environment PD920_DEMO
+24 Dec 2026 10:21:10,441 [Line 318] [SEVERE]  - [JDBJ]  com.jdedwards.database.impl.physical.JDBMaxPoolSizeException: [DATABASE_CONNECT_FAILED] Database Connection failed for DataSource Business Data - PD920_DEMO
+com.jdedwards.database.impl.physical.JDBMaxPoolSizeException: [DATABASE_CONNECT_FAILED] Database Connection failed for DataSource Business Data - PD920_DEMO
+	at com.jdedwards.database.impl.physical.PhysicalConnectionPool.getConnection(PhysicalConnectionPool.java:188)
+	at com.jdedwards.database.base.JDBConnectionCache.getConnection(JDBConnectionCache.java:74)
+24 Dec 2026 10:21:10,448 [Line 319] [SEVERE]  - [JDBJ]  JDBj connection pool exhausted for Business Data - PD920_DEMO; maxConnection reached while UBE R42565 and interactive users waited
+24 Dec 2026 10:21:12,102 [Line 321] [WARN ]  - [RUNTIME]  Unable to obtain JDB connection for user:AKHAN Env:PD920_DEMO during R42565 status poll
